@@ -1,0 +1,68 @@
+/* cinema-now design tokens
+   원칙: 단일 다크 테마, 어두운 차콜 베이스 + 파스텔 액센트, 서체 중심.
+   다크모드 토글 없음. prefers-color-scheme 분기 없음. */
+
+:root {
+  /* surface */
+  --color-bg: #16151b;
+  --color-surface-1: #1c1b22;
+  --color-surface-2: #25232c;
+  --color-border: #2e2c36;
+  --color-border-strong: #3b3845;
+
+  /* text */
+  --color-text: #f0ecea;
+  --color-text-muted: #a8a3b0;
+  --color-text-subtle: #6c6776;
+
+  /* pastel accents (어두운 톤 위에서 부드럽게 떠오르는 색) */
+  --color-accent-rose: #d4a8a8;
+  --color-accent-sage: #b8c7a8;
+  --color-accent-mustard: #d4b876;
+
+  /* signal */
+  --color-warn: #d4a874;
+  --color-error: #c98686;
+
+  /* type scale */
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Apple SD Gothic Neo',
+    'Segoe UI', sans-serif;
+  --font-serif: 'Noto Serif KR', 'Pretendard', ui-serif, Georgia, serif;
+
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 36px;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.55;
+  --lh-loose: 1.8;
+
+  --tracking-tight: -0.01em;
+  --tracking-wide: 0.02em;
+
+  /* spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* misc */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 6px 16px rgba(0, 0, 0, 0.35);
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* container */
+  --max-content: 1080px;
+
+  color-scheme: dark;
+}

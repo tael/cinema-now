@@ -1,0 +1,190 @@
+{
+  "title": "cinema-now MVP",
+  "version": "0.1.0",
+  "stories": [
+    {
+      "id": "US-001",
+      "name": "프로젝트 스캐폴딩",
+      "passes": false,
+      "acceptanceCriteria": [
+        "/Users/taelkim/Jobs/cinema-now/package.json 존재, name='cinema-now', type='module', scripts dev/build/typecheck/test/lint 정의",
+        "vite.config.ts 존재, base: './', vitest 환경 happy-dom 설정",
+        "tsconfig.json + tsconfig.app.json + tsconfig.node.json 존재 + strict: true",
+        "eslint.config.js 존재 + react-hooks plugin",
+        ".gitignore 존재 + node_modules·dist 제외"
+      ]
+    },
+    {
+      "id": "US-002",
+      "name": "엔트리 + 디자인 토큰",
+      "passes": false,
+      "acceptanceCriteria": [
+        "index.html 존재, lang='ko', viewport 메타, title='이번 주 극장', 이모지 0개",
+        "src/main.tsx + src/App.tsx + src/index.css 존재",
+        "src/styles/tokens.css에 차콜 베이스 #16151b + 파스텔 액센트(세이지·로즈) 정의",
+        "src/styles/base.css에 모바일 우선 reset + Pretendard·Noto Serif KR 적용",
+        "본문 폰트 Pretendard, 헤드라인 Noto Serif KR 또는 IBM Plex Sans KR"
+      ]
+    },
+    {
+      "id": "US-003",
+      "name": "타입 정의",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/types/movie.ts에 Movie/Review/AggregateScore 인터페이스 정의",
+        "Movie 필드: id, titleKr, titleOriginal?, posterUrl, openingDate, runtimeMinutes?, genres[], summary?, director?, cast[]?",
+        "Review 필드: id, source('daum'), author, rating, text, postedAt?, sourceUrl",
+        "AggregateScore 필드: average, breakdown[]"
+      ]
+    },
+    {
+      "id": "US-004",
+      "name": "CORS 프록시 폴백 모듈",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/data/proxy.ts에 fetchWithProxy(url) 함수 export",
+        "프록시 3계 정의: corsproxy.io → allorigins.win → cors.sh",
+        "1차 실패 시 자동 다음 프록시 시도",
+        "모두 실패 시 throw, 호출 측에서 캐시 fallback 가능",
+        "단위 테스트 src/data/proxy.test.ts 존재 + 통과"
+      ]
+    },
+    {
+      "id": "US-005",
+      "name": "IndexedDB 캐시 (TTL 6시간)",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/data/cache.ts에 getCached/setCached 함수",
+        "TTL 6시간, 만료 데이터도 보관(폴백용)",
+        "stale 여부 + 마지막 업데이트 시각 반환",
+        "단위 테스트 src/data/cache.test.ts 존재 + 통과"
+      ]
+    },
+    {
+      "id": "US-006",
+      "name": "롯데시네마 파서 (상영작 목록)",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/data/sources/lotte.ts에 fetchNowShowing() 함수",
+        "DOMParser로 HTML 파싱 후 Movie[] 반환",
+        "id·titleKr·posterUrl·openingDate 최소 추출",
+        "롯데 사이트 구조 변경 시 try/catch로 빈 배열 반환(앱 죽지 않음)",
+        "샘플 HTML 픽스처 기반 단위 테스트 src/data/sources/lotte.test.ts"
+      ]
+    },
+    {
+      "id": "US-007",
+      "name": "다음 영화 파서 (평점·후기)",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/data/sources/daum.ts에 fetchReviewsByTitle(titleKr) 함수",
+        "AggregateScore + Review[] 반환",
+        "평점·후기 없으면 average=null, reviews=[] 반환(에러 아님)",
+        "샘플 HTML 픽스처 기반 단위 테스트 src/data/sources/daum.test.ts"
+      ]
+    },
+    {
+      "id": "US-008",
+      "name": "store + hooks",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/store/movieStore.ts에 zustand store 정의",
+        "상태: movies, loading, error, lastUpdatedAt, isStale",
+        "액션: loadMovies(), loadDetail(id)",
+        "loadMovies가 캐시 → 프록시 fetch → 캐시 업데이트 흐름 따름"
+      ]
+    },
+    {
+      "id": "US-009",
+      "name": "GridView + MovieCard",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/ui/GridView.tsx 존재",
+        "모바일 360px에서 2열 그리드, 768px+ 3-4열",
+        "src/ui/MovieCard.tsx 존재 (포스터·제목·핵심 메타 한 줄)",
+        "카드 탭 → DetailView로 이동",
+        "Stale 인디케이터 컴포넌트 표시(캐시 fallback일 때)",
+        "이모지 0개"
+      ]
+    },
+    {
+      "id": "US-010",
+      "name": "DetailView + 빈 상태",
+      "passes": false,
+      "acceptanceCriteria": [
+        "src/ui/DetailView.tsx 존재",
+        "히어로(포스터+제목) + 점수 블록 + 후기 리스트",
+        "평점·후기 없으면 '아직 평점 없음' 자연 표기",
+        "각 후기 = 별점 + 본문 + 출처 링크 + 작성자(있으면)",
+        "뒤로가기 버튼 동작",
+        "이모지 0개"
+      ]
+    },
+    {
+      "id": "US-011",
+      "name": "PRD 문서",
+      "passes": false,
+      "acceptanceCriteria": [
+        "/Users/taelkim/Jobs/cinema-now/docs/PRD.md 존재",
+        "섹션: 배경/페르소나/사용자 여정/기능 명세/화면 목록/비기능 요구사항/MVP-v0.2 구분/지표",
+        "이모지 0개"
+      ]
+    },
+    {
+      "id": "US-012",
+      "name": "TRD 문서",
+      "passes": false,
+      "acceptanceCriteria": [
+        "/Users/taelkim/Jobs/cinema-now/docs/TRD.md 존재",
+        "섹션: 아키텍처 다이어그램(텍스트)/데이터 흐름/컴포넌트 트리/Lotte·Daum 파서 명세/CORS 프록시 폴백/IndexedDB 스키마/빌드·배포",
+        "이모지 0개"
+      ]
+    },
+    {
+      "id": "US-013",
+      "name": "발표자료",
+      "passes": false,
+      "acceptanceCriteria": [
+        "/Users/taelkim/Jobs/cinema-now/docs/presentation.html 존재",
+        "단일 HTML(외부 의존: Pretendard CDN만), 키보드 화살표 또는 스크롤로 슬라이드 이동",
+        "슬라이드 6-10장: 문제·솔루션·아키텍처·데모 흐름·기술 스택·로드맵·KPI",
+        "이모지 0개, 어두운 톤 + 파스텔 액센트로 사이트 톤과 일치"
+      ]
+    },
+    {
+      "id": "US-014",
+      "name": "GitHub Actions 배포 워크플로우",
+      "passes": false,
+      "acceptanceCriteria": [
+        "/Users/taelkim/Jobs/cinema-now/.github/workflows/deploy.yml 존재",
+        "main 푸시 시 typecheck → test → build → upload-pages-artifact → deploy-pages",
+        "permissions pages·id-token write 부여",
+        "concurrency group=pages"
+      ]
+    },
+    {
+      "id": "US-015",
+      "name": "빌드·타입체크·테스트 통과",
+      "passes": false,
+      "acceptanceCriteria": [
+        "pnpm install 성공",
+        "pnpm run typecheck 성공 (에러 0)",
+        "pnpm run test 성공 (모든 테스트 통과)",
+        "pnpm run build 성공 (dist/ 산출)",
+        "pnpm run lint 성공"
+      ]
+    },
+    {
+      "id": "US-016",
+      "name": "GitHub repo + Pages URL",
+      "passes": false,
+      "acceptanceCriteria": [
+        "git init + 첫 커밋 + main 브랜치 (AI 흔적 0)",
+        "gh repo create tael/cinema-now --public --source=. --push 성공",
+        "GitHub Actions Pages 빌드 성공",
+        "공개 URL https://tael.github.io/cinema-now/ 접근 가능",
+        "사용자에게 URL 보고"
+      ]
+    }
+  ]
+}
