@@ -9,3 +9,9 @@ dist
 .env.*.local
 coverage
 .tsbuildinfo
+.omc/state
+.omc/notepad.md
+.omc/project-memory.json
+.omc/research
+.omc/logs
+.omc/plans
