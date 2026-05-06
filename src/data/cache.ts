@@ -37,7 +37,7 @@ export async function getCached<T>(key: string, ttlMs = TTL_MS): Promise<CacheRe
     const db = await getDb();
     const raw = (await db.get(STORE, key)) as CacheEntry<T> | undefined;
     if (!raw) return { value: null, fetchedAt: null, isStale: false };
-    const isStale = Date.now() - raw.fetchedAt > ttlMs;
+    const isStale = Date.now() - raw.fetchedAt >= ttlMs;
     return { value: raw.value, fetchedAt: raw.fetchedAt, isStale };
   } catch {
     return { value: null, fetchedAt: null, isStale: false };

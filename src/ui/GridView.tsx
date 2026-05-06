@@ -6,6 +6,7 @@ export function GridView() {
   const status = useMovieStore((s) => s.moviesStatus);
   const movies = useMovieStore((s) => s.movies);
   const isStale = useMovieStore((s) => s.moviesIsStale);
+  const isSample = useMovieStore((s) => s.moviesIsSample);
   const fetchedAt = useMovieStore((s) => s.moviesFetchedAt);
   const reload = useMovieStore((s) => s.loadMovies);
 
@@ -51,9 +52,15 @@ export function GridView() {
   return (
     <section className="grid-section">
       <header className="grid-section__head">
-        <p className="eyebrow">현재 상영</p>
-        <h2 className="grid-section__title">롯데시네마 기준 {sorted.length}편</h2>
-        {isStale && fetchedAt ? (
+        <p className="eyebrow">{isSample ? '데모 데이터' : '현재 상영'}</p>
+        <h2 className="grid-section__title">
+          {isSample ? `샘플 영화 ${sorted.length}편` : `롯데시네마 기준 ${sorted.length}편`}
+        </h2>
+        {isSample ? (
+          <p className="grid-section__stale">
+            롯데시네마·다음 영화는 SPA로 렌더링돼 클라이언트 크롤링으로 데이터를 가져올 수 없어요. 디자인 시연용 샘플 데이터로 표시 중입니다.
+          </p>
+        ) : isStale && fetchedAt ? (
           <p className="grid-section__stale">
             마지막 갱신 {formatRelativeFrom(fetchedAt)} · 캐시 표시 중
           </p>
